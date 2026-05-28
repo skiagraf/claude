@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Инструкция прачечной / Laundry Guide</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+@page { size: A4 portrait; margin: 0; }
+body {
+  background: #B0BEC5;
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+}
+.poster {
+  width: 794px;
+  min-height: 1123px;
+  background: #EEF2F7;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(145deg, #0A3880 0%, #1565C0 55%, #1E88E5 100%);
+  padding: 26px 36px 22px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  right: -30px; top: -50px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.header::after {
+  content: '';
+  position: absolute;
+  right: 60px; bottom: -70px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.header-titles { color: white; z-index: 1; }
+.header-titles h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+}
+.header-titles h2 {
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 3.5px;
+  opacity: 0.72;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+/* CONTENT */
+.content {
+  flex: 1;
+  padding: 20px 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+}
+.card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 11px;
+  margin-bottom: 13px;
+  border-bottom: 1.5px solid #E8EEF6;
+}
+.card-ru { font-size: 13.5px; font-weight: 700; color: #0D47A1; }
+.card-en { font-size: 11px; color: #90A4AE; font-style: italic; }
+
+/* STEPS */
+.steps { display: flex; gap: 10px; }
+.step {
+  flex: 1;
+  background: linear-gradient(165deg, #F5F9FF, #EBF3FF);
+  border-radius: 11px;
+  border-top: 3px solid #1976D2;
+  padding: 12px 8px 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+.step-num {
+  width: 26px; height: 26px;
+  background: #1565C0;
+  color: white;
+  border-radius: 50%;
+  font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.step-label { font-size: 11.5px; font-weight: 600; color: #1A237E; line-height: 1.3; }
+.step-label .en { display: block; font-size: 10px; color: #78909C; font-weight: 400; margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 4px; }
+.chip {
+  background: #E3F2FD; color: #1565C0;
+  font-size: 9px; font-weight: 600;
+  padding: 2px 7px; border-radius: 20px;
+  border: 1px solid #BBDEFB;
+}
+
+/* WARNINGS */
+.warns { display: flex; gap: 14px; }
+.warn {
+  flex: 1;
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+.warn.orange { background: #FFFDE7; border-left: 4px solid #F9A825; }
+.warn.red    { background: #FFF3F3; border-left: 4px solid #E53935; }
+.warn-head { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 8px; }
+.warn-titles .wru { font-size: 12px; font-weight: 700; line-height: 1.3; }
+.warn.orange .warn-titles .wru { color: #E65100; }
+.warn.red    .warn-titles .wru { color: #B71C1C; }
+.warn-titles .wen { font-size: 10px; font-style: italic; color: #9E9E9E; margin-top: 2px; }
+.warn-body { font-size: 11px; line-height: 1.6; }
+.warn.orange .warn-body { color: #5D4037; }
+.warn.red    .warn-body { color: #4E342E; }
+.warn-body .wen { display: block; font-style: italic; font-size: 10.5px; margin-top: 5px; color: #9E9E9E; }
+
+/* SUPPORT */
+.support {
+  background: linear-gradient(135deg, #0A3880 0%, #1565C0 100%);
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  box-shadow: 0 4px 20px rgba(13,71,161,0.35);
+}
+.sup-text h3 { color: white; font-size: 19px; font-weight: 700; }
+.sup-text h3 span { font-size: 12px; font-weight: 300; opacity: 0.65; display: block; margin-top: 2px; letter-spacing: 1px; }
+.sup-text p { color: rgba(255,255,255,0.72); font-size: 11px; margin-top: 7px; line-height: 1.55; }
+.sup-text .url {
+  color: #90CAF9; font-size: 16px; font-weight: 700;
+  margin-top: 10px; letter-spacing: 0.5px;
+}
+.qr-box { background: white; border-radius: 10px; padding: 7px; flex-shrink: 0; }
+.qr-label { color: rgba(255,255,255,0.55); font-size: 9px; text-align: center; margin-top: 5px; letter-spacing: 0.5px; }
+
+/* FOOTER */
+.footer {
+  background: #0A3880;
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  padding: 11px;
+  font-size: 9.5px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+.footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="header">
+    <!-- Washing machine SVG icon -->
+    <svg width="76" height="76" viewBox="0 0 76 76" style="flex-shrink:0;z-index:1;">
+      <rect x="3" y="3" width="70" height="70" rx="10" fill="white" opacity="0.93"/>
+      <rect x="3" y="3" width="70" height="20" rx="10" fill="#E3F2FD" opacity="0.6"/>
+      <rect x="3" y="13" width="70" height="10" fill="#E3F2FD" opacity="0.6"/>
+      <!-- Control dots -->
+      <circle cx="16" cy="13" r="4" fill="#42A5F5"/>
+      <circle cx="28" cy="13" r="4" fill="#90CAF9"/>
+      <!-- Power button -->
+      <rect x="52" y="9" width="16" height="8" rx="4" fill="#90CAF9"/>
+      <!-- Door circle -->
+      <circle cx="38" cy="47" r="22" fill="none" stroke="#1976D2" stroke-width="3"/>
+      <circle cx="38" cy="47" r="16" fill="#BBDEFB" opacity="0.4"/>
+      <circle cx="38" cy="47" r="8" fill="#1976D2" opacity="0.55"/>
+      <!-- Shine on door -->
+      <ellipse cx="31" cy="40" rx="5" ry="3" fill="white" opacity="0.3" transform="rotate(-30 31 40)"/>
+    </svg>
+    <div class="header-titles">
+      <h1>Инструкция по использованию прачечной</h1>
+      <h2>Laundry Guide &nbsp;·&nbsp; How To Use</h2>
+    </div>
+  </div>
+
+  <!-- ═══ CONTENT ═══ -->
+  <div class="content">
+
+    <!-- ── 1. TERMINAL ── -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-ru">Использование терминала оплаты</div>
+        <div class="card-en">Payment terminal instructions</div>
+      </div>
+      <div class="steps">
+
+        <!-- Step 1 -->
+        <div class="step">
+          <div class="step-num">1</div>
+          <svg width="40" height="36" viewBox="0 0 40 36">
+            <rect x="1" y="1" width="38" height="26" rx="4" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+            <rect x="15" y="27" width="10" height="5" fill="#90A4AE"/>
+            <rect x="10" y="32" width="20" height="3" rx="1.5" fill="#78909C"/>
+            <!-- Screen number/list -->
+            <rect x="6" y="6" width="28" height="3" rx="1" fill="#90CAF9"/>
+            <rect x="6" y="11" width="20" height="2.5" rx="1" fill="#BBDEFB"/>
+            <rect x="6" y="15" width="24" height="2.5" rx="1" fill="#BBDEFB"/>
+            <rect x="6" y="19" width="18" height="2.5" rx="1" fill="#BBDEFB"/>
+          </svg>
+          <div class="step-label">Выберите машину <span class="en">Select a machine</span></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step">
+          <div class="step-num">2</div>
+          <svg width="40" height="36" viewBox="0 0 40 36">
+            <!-- Card -->
+            <rect x="1" y="4" width="26" height="18" rx="3" fill="#E3F2FD" stroke="#1976D2" stroke-width="1.8"/>
+            <rect x="1" y="8" width="26" height="4" fill="#1976D2" opacity="0.4"/>
+            <rect x="4" y="15" width="14" height="2" rx="1" fill="#90A4AE"/>
+            <!-- QR mini -->
+            <rect x="29" y="4" width="10" height="10" rx="2" fill="#E8F5E9" stroke="#388E3C" stroke-width="1.3"/>
+            <rect x="31" y="6" width="3" height="3" fill="#388E3C"/>
+            <rect x="35" y="6" width="2" height="2" fill="#388E3C"/>
+            <rect x="31" y="10" width="2" height="2" fill="#388E3C"/>
+            <rect x="34" y="10" width="3" height="2" fill="#388E3C"/>
+            <!-- Coupon -->
+            <rect x="2" y="26" width="36" height="8" rx="2" fill="#FFF8E1" stroke="#FFA000" stroke-width="1.3"/>
+            <line x1="10" y1="26" x2="10" y2="34" stroke="#FFA000" stroke-width="1" stroke-dasharray="2 1"/>
+            <line x1="30" y1="26" x2="30" y2="34" stroke="#FFA000" stroke-width="1" stroke-dasharray="2 1"/>
+            <text x="20" y="32.5" text-anchor="middle" font-size="5.5" fill="#F57C00" font-weight="bold" font-family="Arial">COUPON</text>
+          </svg>
+          <div class="step-label">Выберите способ оплаты <span class="en">Select payment method</span></div>
+          <div class="chips">
+            <span class="chip">Карта / Card</span>
+            <span class="chip">QR-код</span>
+            <span class="chip">Купон / Coupon</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step">
+          <div class="step-num">3</div>
+          <svg width="40" height="36" viewBox="0 0 40 36">
+            <circle cx="20" cy="18" r="16" fill="#E8F5E9" stroke="#388E3C" stroke-width="2"/>
+            <polyline points="11,18 17,24 30,11" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <div class="step-label">Оплатите <span class="en">Pay</span></div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step">
+          <div class="step-num">4</div>
+          <svg width="40" height="36" viewBox="0 0 40 36">
+            <circle cx="20" cy="18" r="16" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+            <!-- Washing machine mini on screen -->
+            <rect x="9" y="8" width="22" height="20" rx="3" fill="white" stroke="#1565C0" stroke-width="1.5"/>
+            <circle cx="20" cy="20" r="6" fill="none" stroke="#1565C0" stroke-width="1.5"/>
+            <circle cx="20" cy="20" r="3" fill="#42A5F5" opacity="0.7"/>
+            <!-- Play arrow -->
+            <polygon points="17,15 25,18 17,21" fill="#1565C0" opacity="0.9"/>
+          </svg>
+          <div class="step-label">Запустите машину <span class="en">Start the machine</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── 2. DETERGENT TRAY ── -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-ru">Засыпка средств для стирки</div>
+        <div class="card-en">Adding detergent &amp; fabric softener</div>
+      </div>
+      <div style="text-align:center;">
+        <svg viewBox="0 0 700 175" style="width:100%;height:auto;">
+
+          <!-- Drawer outer housing -->
+          <rect x="25" y="10" width="650" height="145" rx="13" fill="#ECEFF1" stroke="#90A4AE" stroke-width="2.5"/>
+          <!-- Inner shadow line top -->
+          <rect x="27" y="11" width="646" height="5" rx="2" fill="rgba(0,0,0,0.05)"/>
+          <!-- Drawer handle bottom -->
+          <rect x="285" y="160" width="130" height="10" rx="5" fill="#B0BEC5" stroke="#90A4AE" stroke-width="1.5"/>
+
+          <!-- ─── Compartment I (left, pre-wash, muted) ─── -->
+          <rect x="31" y="17" width="196" height="133" rx="10" fill="#F5F7FA" stroke="#CFD8DC" stroke-width="1.5"/>
+          <text x="129" y="58" text-anchor="middle" font-size="30" font-weight="700" fill="#B0BEC5" font-family="Georgia,serif">Ⅰ</text>
+          <text x="129" y="80" text-anchor="middle" font-size="12" fill="#90A4AE" font-family="Arial" font-weight="600">Предстирка</text>
+          <text x="129" y="96" text-anchor="middle" font-size="11" fill="#B0BEC5" font-family="Arial" font-style="italic">Pre-wash</text>
+          <rect x="55" y="107" width="148" height="22" rx="6" fill="#ECEFF1"/>
+          <text x="129" y="122" text-anchor="middle" font-size="10" fill="#B0BEC5" font-family="Arial">необязательно · optional</text>
+
+          <!-- ─── Compartment II (middle, MAIN, highlighted) ─── -->
+          <rect x="235" y="17" width="232" height="133" rx="10" fill="#E3F2FD" stroke="#1565C0" stroke-width="2.5"/>
+          <!-- Highlight glow -->
+          <rect x="237" y="18" width="228" height="6" rx="4" fill="rgba(25,118,210,0.12)"/>
+          <text x="351" y="47" text-anchor="middle" font-size="28" font-weight="700" fill="#1565C0" font-family="Georgia,serif">Ⅱ</text>
+
+          <!-- Powder box -->
+          <rect x="249" y="56" width="46" height="60" rx="5" fill="#1E88E5" stroke="#1565C0" stroke-width="1.5"/>
+          <rect x="249" y="56" width="46" height="18" rx="5" fill="#1565C0"/>
+          <text x="272" y="70" text-anchor="middle" font-size="8.5" fill="white" font-weight="700" font-family="Arial">ПОРОШОК</text>
+          <text x="272" y="82" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.85)" font-family="Arial">POWDER</text>
+          <!-- Wavy line = powder -->
+          <path d="M257,95 Q261,90 265,95 Q269,100 273,95 Q277,90 281,95 Q285,100 289,95" stroke="white" stroke-width="1.5" fill="none" opacity="0.7"/>
+          <!-- Max fill line for powder -->
+          <line x1="251" y1="78" x2="293" y2="78" stroke="#90CAF9" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+
+          <!-- OR divider -->
+          <text x="305" y="90" text-anchor="middle" font-size="13" fill="#78909C" font-family="Arial" font-style="italic">или</text>
+          <text x="305" y="106" text-anchor="middle" font-size="11" fill="#90A4AE" font-family="Arial" font-style="italic">or</text>
+
+          <!-- Gel bottle -->
+          <rect x="321" y="56" width="26" height="9" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.5"/>
+          <ellipse cx="334" cy="94" rx="23" ry="32" fill="#43A047" stroke="#2E7D32" stroke-width="1.5"/>
+          <text x="334" y="87" text-anchor="middle" font-size="9" fill="white" font-weight="700" font-family="Arial">ГЕЛЬ</text>
+          <text x="334" y="100" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.85)" font-family="Arial">GEL</text>
+          <!-- Gel wave lines -->
+          <path d="M322,106 Q328,102 334,106 Q340,110 346,106" stroke="white" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <!-- Max fill line for gel -->
+          <line x1="312" y1="80" x2="356" y2="80" stroke="#A5D6A7" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>
+
+          <!-- Label II -->
+          <text x="351" y="138" text-anchor="middle" font-size="12" fill="#0D47A1" font-family="Arial" font-weight="700">Порошок или гель для стирки</text>
+          <text x="351" y="152" text-anchor="middle" font-size="10.5" fill="#5C8EC8" font-family="Arial" font-style="italic">Laundry detergent powder or gel</text>
+
+          <!-- ─── Compartment ✿ (right, softener) ─── -->
+          <rect x="475" y="17" width="194" height="133" rx="10" fill="#FCE4EC" stroke="#EC407A" stroke-width="1.5"/>
+          <!-- Flower symbol -->
+          <text x="572" y="58" text-anchor="middle" font-size="30" fill="#E91E63">✿</text>
+
+          <!-- Conditioner bottle -->
+          <rect x="553" y="64" width="30" height="9" rx="4" fill="#F48FB1" stroke="#AD1457" stroke-width="1.5"/>
+          <ellipse cx="568" cy="101" rx="24" ry="32" fill="#E91E63" stroke="#AD1457" stroke-width="1.5"/>
+          <!-- Highlight -->
+          <ellipse cx="560" cy="88" rx="7" ry="4" fill="rgba(255,255,255,0.2)" transform="rotate(-25 560 88)"/>
+          <text x="568" y="93" text-anchor="middle" font-size="9" fill="white" font-weight="700" font-family="Arial">КОНД.</text>
+          <text x="568" y="106" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.85)" font-family="Arial">SOFTENER</text>
+
+          <!-- Label softener -->
+          <text x="572" y="138" text-anchor="middle" font-size="12" fill="#880E4F" font-family="Arial" font-weight="700">Кондиционер</text>
+          <text x="572" y="152" text-anchor="middle" font-size="10.5" fill="#E91E63" font-family="Arial" font-style="italic">Fabric softener</text>
+
+          <!-- Max fill note on II compartment -->
+          <rect x="242" y="17" width="218" height="1" fill="#1565C0" opacity="0"/>
+
+        </svg>
+      </div>
+    </div>
+
+    <!-- ── 3. WARNINGS ── -->
+    <div class="warns">
+
+      <!-- Overload -->
+      <div class="warn orange">
+        <div class="warn-head">
+          <svg width="24" height="24" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px">
+            <polygon points="12,2 22,21 2,21" fill="#FFA000" stroke="#E65100" stroke-width="1.5" stroke-linejoin="round"/>
+            <text x="12" y="18" text-anchor="middle" font-size="13" fill="white" font-weight="900" font-family="Arial">!</text>
+          </svg>
+          <div class="warn-titles">
+            <div class="wru">Не перегружайте барабан!</div>
+            <div class="wen">Don't overload the drum!</div>
+          </div>
+        </div>
+        <div class="warn-body" style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="flex:1">
+            Барабан должен быть заполнен <strong>не более чем на ¾</strong>. При перегрузе вещи хуже отстираются, а машина может сломаться.
+            <span class="wen">The drum must not be more than <strong>¾ full</strong>. Overloading reduces wash quality and may break the machine.</span>
+          </div>
+          <!-- Drum fill indicator -->
+          <svg width="74" height="74" viewBox="0 0 74 74" style="flex-shrink:0;">
+            <circle cx="37" cy="37" r="34" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+            <!-- Fill to 3/4 -->
+            <clipPath id="clip34">
+              <rect x="3" y="18" width="68" height="53"/>
+            </clipPath>
+            <circle cx="37" cy="37" r="32" fill="#90CAF9" opacity="0.55" clip-path="url(#clip34)"/>
+            <!-- Clothes emoji area -->
+            <text x="37" y="50" text-anchor="middle" font-size="18">👕</text>
+            <!-- 3/4 max line -->
+            <line x1="5" y1="18" x2="69" y2="18" stroke="#F9A825" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <!-- Max label -->
+            <rect x="48" y="7" width="22" height="13" rx="3" fill="#FFA000"/>
+            <text x="59" y="17.5" text-anchor="middle" font-size="9.5" fill="white" font-weight="700" font-family="Arial">MAX ¾</text>
+            <!-- Arrow up to line -->
+            <line x1="37" y1="32" x2="37" y2="20" stroke="#E65100" stroke-width="1.5" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Door -->
+      <div class="warn red">
+        <div class="warn-head">
+          <svg width="24" height="24" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px">
+            <circle cx="12" cy="12" r="11" fill="#E53935" stroke="#B71C1C" stroke-width="1.5"/>
+            <line x1="7" y1="7" x2="17" y2="17" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="17" y1="7" x2="7" y2="17" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <div class="warn-titles">
+            <div class="wru">Не открывайте дверь во время стирки!</div>
+            <div class="wen">Don't open the door during the wash cycle!</div>
+          </div>
+        </div>
+        <div class="warn-body" style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="flex:1">
+            Открытие дверцы во время работы <strong>сломает ручку</strong> и заблокирует дверь. Если дверь не открывается сразу после окончания — <strong>подождите несколько минут</strong>. Всё ещё не открывается? Пишите в поддержку.
+            <span class="wen">Opening the door while running <strong>breaks the handle</strong> and locks the door. If it won't open right after finishing — <strong>wait a few minutes</strong>. Still locked? Contact support.</span>
+          </div>
+          <!-- Door illustration -->
+          <svg width="58" height="74" viewBox="0 0 58 74" style="flex-shrink:0;">
+            <!-- Machine body -->
+            <rect x="4" y="4" width="50" height="66" rx="6" fill="#EEF2F7" stroke="#90A4AE" stroke-width="2"/>
+            <!-- Door circle -->
+            <circle cx="29" cy="40" r="20" fill="#BBDEFB" stroke="#1976D2" stroke-width="2"/>
+            <circle cx="29" cy="40" r="14" fill="#E3F2FD"/>
+            <!-- Lock icon in center -->
+            <rect x="23" y="36" width="12" height="10" rx="2" fill="#1565C0"/>
+            <path d="M24,36 Q24,30 29,30 Q34,30 34,36" stroke="#1565C0" stroke-width="2.5" fill="none"/>
+            <!-- Handle -->
+            <rect x="47" y="37" width="6" height="6" rx="2" fill="#78909C" stroke="#546E7A" stroke-width="1.2"/>
+            <!-- No-entry sign -->
+            <circle cx="44" cy="16" r="10" fill="#E53935" opacity="0.9"/>
+            <rect x="36" y="13.5" width="16" height="5" rx="2.5" fill="white"/>
+            <!-- Control panel top -->
+            <circle cx="14" cy="14" r="3" fill="#90A4AE"/>
+            <circle cx="22" cy="14" r="3" fill="#B0BEC5"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── 4. SUPPORT ── -->
+    <div class="support">
+      <div class="sup-text" style="flex:1">
+        <h3>Поддержка <span>Support &nbsp;·&nbsp; Help</span></h3>
+        <p>Что-то пошло не так? Напишите нам — мы поможем.<br>
+        <em>Something went wrong? Contact us — we're here to help.</em></p>
+        <div class="url">wwsh.ru/support</div>
+      </div>
+      <!-- QR code (decorative placeholder — replace with generated QR for wwsh.ru/support) -->
+      <div style="text-align:center;">
+        <div class="qr-box">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <!-- White bg -->
+            <rect width="104" height="104" fill="white" rx="4"/>
+
+            <!-- Top-left finder -->
+            <rect x="4" y="4" width="32" height="32" rx="3" fill="#0D47A1"/>
+            <rect x="8" y="8" width="24" height="24" rx="2" fill="white"/>
+            <rect x="12" y="12" width="16" height="16" rx="1" fill="#0D47A1"/>
+
+            <!-- Top-right finder -->
+            <rect x="68" y="4" width="32" height="32" rx="3" fill="#0D47A1"/>
+            <rect x="72" y="8" width="24" height="24" rx="2" fill="white"/>
+            <rect x="76" y="12" width="16" height="16" rx="1" fill="#0D47A1"/>
+
+            <!-- Bottom-left finder -->
+            <rect x="4" y="68" width="32" height="32" rx="3" fill="#0D47A1"/>
+            <rect x="8" y="72" width="24" height="24" rx="2" fill="white"/>
+            <rect x="12" y="76" width="16" height="16" rx="1" fill="#0D47A1"/>
+
+            <!-- Timing patterns -->
+            <rect x="40" y="40" width="5" height="5" fill="#0D47A1"/>
+            <rect x="50" y="40" width="5" height="5" fill="#0D47A1"/>
+            <rect x="60" y="40" width="5" height="5" fill="#0D47A1"/>
+            <rect x="40" y="50" width="5" height="5" fill="#0D47A1"/>
+            <rect x="40" y="60" width="5" height="5" fill="#0D47A1"/>
+
+            <!-- Data modules scattered (decorative) -->
+            <rect x="40" y="4"  width="5" height="5" fill="#0D47A1"/>
+            <rect x="50" y="4"  width="5" height="5" fill="#0D47A1"/>
+            <rect x="60" y="4"  width="5" height="5" fill="#0D47A1"/>
+            <rect x="40" y="12" width="5" height="5" fill="#0D47A1"/>
+            <rect x="50" y="14" width="5" height="5" fill="#0D47A1"/>
+            <rect x="60" y="12" width="5" height="5" fill="#0D47A1"/>
+            <rect x="40" y="22" width="5" height="5" fill="#0D47A1"/>
+            <rect x="60" y="24" width="5" height="5" fill="#0D47A1"/>
+            <rect x="40" y="32" width="5" height="5" fill="#0D47A1"/>
+            <rect x="50" y="30" width="5" height="5" fill="#0D47A1"/>
+
+            <rect x="4"  y="40" width="5" height="5" fill="#0D47A1"/>
+            <rect x="14" y="40" width="5" height="5" fill="#0D47A1"/>
+            <rect x="26" y="40" width="5" height="5" fill="#0D47A1"/>
+            <rect x="4"  y="50" width="5" height="5" fill="#0D47A1"/>
+            <rect x="22" y="52" width="5" height="5" fill="#0D47A1"/>
+            <rect x="4"  y="60" width="5" height="5" fill="#0D47A1"/>
+            <rect x="14" y="58" width="5" height="5" fill="#0D47A1"/>
+            <rect x="26" y="60" width="5" height="5" fill="#0D47A1"/>
+
+            <rect x="68" y="40" width="5" height="5" fill="#0D47A1"/>
+            <rect x="80" y="40" width="5" height="5" fill="#0D47A1"/>
+            <rect x="95" y="42" width="5" height="5" fill="#0D47A1"/>
+            <rect x="68" y="52" width="5" height="5" fill="#0D47A1"/>
+            <rect x="80" y="50" width="5" height="5" fill="#0D47A1"/>
+            <rect x="95" y="52" width="5" height="5" fill="#0D47A1"/>
+            <rect x="68" y="62" width="5" height="5" fill="#0D47A1"/>
+            <rect x="80" y="60" width="5" height="5" fill="#0D47A1"/>
+            <rect x="95" y="62" width="5" height="5" fill="#0D47A1"/>
+
+            <rect x="50" y="52" width="5" height="5" fill="#0D47A1"/>
+            <rect x="58" y="58" width="5" height="5" fill="#0D47A1"/>
+            <rect x="50" y="62" width="5" height="5" fill="#0D47A1"/>
+            <rect x="60" y="50" width="5" height="5" fill="#0D47A1"/>
+
+            <rect x="40" y="68" width="5" height="5" fill="#0D47A1"/>
+            <rect x="52" y="68" width="5" height="5" fill="#0D47A1"/>
+            <rect x="62" y="70" width="5" height="5" fill="#0D47A1"/>
+            <rect x="40" y="80" width="5" height="5" fill="#0D47A1"/>
+            <rect x="56" y="78" width="5" height="5" fill="#0D47A1"/>
+            <rect x="40" y="92" width="5" height="5" fill="#0D47A1"/>
+            <rect x="52" y="90" width="5" height="5" fill="#0D47A1"/>
+            <rect x="62" y="92" width="5" height="5" fill="#0D47A1"/>
+
+            <rect x="68" y="70" width="5" height="5" fill="#0D47A1"/>
+            <rect x="80" y="68" width="5" height="5" fill="#0D47A1"/>
+            <rect x="95" y="70" width="5" height="5" fill="#0D47A1"/>
+            <rect x="68" y="80" width="5" height="5" fill="#0D47A1"/>
+            <rect x="80" y="82" width="5" height="5" fill="#0D47A1"/>
+            <rect x="95" y="80" width="5" height="5" fill="#0D47A1"/>
+            <rect x="68" y="92" width="5" height="5" fill="#0D47A1"/>
+            <rect x="80" y="92" width="5" height="5" fill="#0D47A1"/>
+            <rect x="95" y="92" width="5" height="5" fill="#0D47A1"/>
+          </svg>
+        </div>
+        <div class="qr-label">Сканируй / Scan me</div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer">
+    WWSH Laundry &nbsp;·&nbsp; <a href="https://wwsh.ru/support">wwsh.ru/support</a>
+  </div>
+
+</div><!-- /poster -->
+</body>
+</html>
